@@ -17,27 +17,25 @@
     "clean:build": "rimraf build",
     "clean:dist": "rimraf dist",
     "clean:release": "rimraf release",
-    "build": "webpack --display-error-details",
-    "build:release": "cross-env NODE_ENV=production npm run build",
-    "build:package": "cross-env NODE_ENV=package npm run build",
-    "build:ts": "tsc",
-    "build:aot": "ngc",
-    "build:sass": "node-sass -r build/ -o build/",
-    "build:css": "postcss --use autoprefixer dist/*.css -d dist/",
+    "build": "node init && webpack --display-error-details",
+    "build:release": "node init && cross-env NODE_ENV=production npm run build",
+    "build:package": "node init && cross-env NODE_ENV=package npm run build",
+    "build:ts": "node init && tsc",
+    "build:aot": "node init && ngc",
+    "build:sass": "node init && node-sass -r build/ -o build/",
+    "build:css": "node init && postcss --use autoprefixer dist/*.css -d dist/",
     "copy:build": "cpx \"src/**/*\" build",
     "copy:styles": "cpx \"build/**/*.css\" release",
     "watch": "webpack --display-error-details --watch",
-    "start": "webpack-dev-server",
-    "start:host": "webpack-dev-server --host 0.0.0.0",
-    "start:hmr": "webpack-dev-server --env.HMR",
+    "start": "node init && webpack-dev-server",
+    "start:host": "node init && webpack-dev-server --host 0.0.0.0",
+    "start:hmr": "node init && webpack-dev-server --env.HMR",
     "release": "npm-run-all build:release",
-    "package":
-      "npm-run-all -s clean copy:build build:sass package:replace-scss package:aot build:package package:minify copy:styles clean:build",
+    "package": "npm-run-all -s clean copy:build build:sass package:replace-scss package:aot build:package package:minify copy:styles clean:build",
     "package:ts": "tsc --outDir release",
     "package:aot": "ngc -p tsconfig-aot.json",
     "package:replace-scss": "node ./config/replace-scss.js",
-    "package:minify":
-      "uglifyjs release/index.js --source-map --compress --mangle --screw-ie8 --output release/index.min.js",
+    "package:minify": "uglifyjs release/index.js --source-map --compress --mangle --screw-ie8 --output release/index.min.js",
     "deploy": "node ./config/deploy.js",
     "profile": "NODE_ENV=production webpack --profile --json > dist/stats.json"
   },
@@ -63,9 +61,15 @@
     "graph"
   ],
   "author": "Swimlane",
-  "contributors": ["Marjan Georgiev", "Jayson Harshbarger", "Austin McDaniel"],
+  "contributors": [
+    "Marjan Georgiev",
+    "Jayson Harshbarger",
+    "Austin McDaniel"
+  ],
   "license": "MIT",
-  "files": ["release"],
+  "files": [
+    "release"
+  ],
   "bugs": {
     "url": "https://github.com/swimlane/ngx-charts/issues"
   },

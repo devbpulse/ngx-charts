@@ -11,4 +11,4 @@ yarn.lock
 ngx-charts.iml
 release/src/
 release/demo/
-.vscode/
+config.bat
